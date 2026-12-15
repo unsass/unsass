@@ -98,11 +98,7 @@
 /// @access public
 ///
 @function starts-with($string, $substring) {
-    @if string.index($string, $substring) {
-        @return true;
-    }
-
-    @return false;
+    @return string.index($string, $substring) == 1;
 }
 
 ///

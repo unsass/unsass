@@ -145,6 +145,10 @@
             @include it("Should return false.") {
                 @include assert-equal(string.starts-with("This is a sentence.", "That"), false);
             }
+
+            @include it("Should return false when the substring is only found later.") {
+                @include assert-equal(string.starts-with("label-button", "button"), false);
+            }
         }
     }
 
