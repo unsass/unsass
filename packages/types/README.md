@@ -1,106 +1,61 @@
-# Types
+# @unsass/types
 
-[![Version](https://flat.badgen.net/npm/v/@unsass/types)](https://www.npmjs.com/package/@unsass/types)
-[![Downloads](https://flat.badgen.net/npm/dt/@unsass/types)](https://www.npmjs.com/package/@unsass/types)
-[![License](https://flat.badgen.net/npm/license/@unsass/types)](https://www.npmjs.com/package/@unsass/types)
+[![npm version](https://img.shields.io/npm/v/@unsass/types?style=flat-square)](https://www.npmjs.com/package/@unsass/types)
+[![npm downloads](https://img.shields.io/npm/dm/@unsass/types?style=flat-square)](https://www.npmjs.com/package/@unsass/types)
+[![License](https://img.shields.io/npm/l/@unsass/types?style=flat-square)](https://github.com/unsass/unsass/blob/main/LICENSE.md)
+[![Docs](https://img.shields.io/badge/docs-unsass.dev-blue?style=flat-square)](https://unsass.dev/types/getting-started)
 
-## Introduction
+[![@unsass/types](https://raw.githubusercontent.com/unsass/unsass/main/packages/types/.github/banner.svg)](https://unsass.dev/types/getting-started)
 
-A small, dependency-free Sass toolkit for checking the type of a value. Each `is-*` function wraps `meta.type-of()` in a
-readable predicate, so conditions and input validation stay concise and consistent.
+A Sass toolkit for checking the type of a value. Each `is-*` function wraps `meta.type-of()` in a readable
+predicate, so conditions and input validation stay concise and consistent.
 
-<div align="center">
-
-![Types](.github/banner.svg)
-
-</div>
-
-## Installing
+## Installation
 
 ```shell
 npm install @unsass/types
 ```
+
+Requires Dart Sass `>= 1.95.0`.
 
 ## Usage
 
 ```scss
 @use "@unsass/types";
 
-@if types.is-number(12) {
-    // ...
+$width: 12px;
+
+.foo {
+    @if types.is-number($width) {
+        width: $width;
+    }
 }
 ```
 
-## Functions
-
-Every function takes a single `$value` and returns a boolean.
-
-### `is-number($value)`
-
-Checks whether a value is a number, with or without unit.
-
-```scss
-@use "@unsass/types";
-
-$result: types.is-number(12px); // true
+```css
+.foo {
+    width: 12px;
+}
 ```
 
-### `is-string($value)`
+## API
 
-Checks whether a value is a string, quoted or not.
+### Functions
 
-```scss
-@use "@unsass/types";
+| Function | Description |
+|---|---|
+| [`is-number($value)`](https://unsass.dev/types/functions#is-number-value) | Whether a value is a number, with or without a unit. |
+| [`is-string($value)`](https://unsass.dev/types/functions#is-string-value) | Whether a value is a string, quoted or not. |
+| [`is-color($value)`](https://unsass.dev/types/functions#is-color-value) | Whether a value is a color. |
+| [`is-list($value)`](https://unsass.dev/types/functions#is-list-value) | Whether a value is a list. |
+| [`is-map($value)`](https://unsass.dev/types/functions#is-map-value) | Whether a value is a map. |
+| [`is-boolean($value)`](https://unsass.dev/types/functions#is-boolean-value) | Whether a value is `true` or `false`. |
+| [`is-null($value)`](https://unsass.dev/types/functions#is-null-value) | Whether a value is `null`. |
 
-$result: types.is-string("foo"); // true
-```
+## Documentation
 
-### `is-color($value)`
+Full reference, examples and best practices on **[unsass.dev](https://unsass.dev/types/getting-started)**.
 
-Checks whether a value is a color.
+## License
 
-```scss
-@use "@unsass/types";
-
-$result: types.is-color(darkcyan); // true
-```
-
-### `is-list($value)`
-
-Checks whether a value is a list.
-
-```scss
-@use "@unsass/types";
-
-$result: types.is-list((1px, 2px, 3px)); // true
-```
-
-### `is-map($value)`
-
-Checks whether a value is a map.
-
-```scss
-@use "@unsass/types";
-
-$result: types.is-map(("foo": "bar")); // true
-```
-
-### `is-boolean($value)`
-
-Checks whether a value is `true` or `false`.
-
-```scss
-@use "@unsass/types";
-
-$result: types.is-boolean(false); // true
-```
-
-### `is-null($value)`
-
-Checks whether a value is `null`.
-
-```scss
-@use "@unsass/types";
-
-$result: types.is-null(null); // true
-```
+[MIT](https://github.com/unsass/unsass/blob/main/LICENSE.md)

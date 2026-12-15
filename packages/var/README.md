@@ -1,25 +1,22 @@
-# Var
+# @unsass/var
 
-[![Version](https://flat.badgen.net/npm/v/@unsass/var)](https://www.npmjs.com/package/@unsass/var)
-[![Downloads](https://flat.badgen.net/npm/dt/@unsass/var)](https://www.npmjs.com/package/@unsass/var)
-[![License](https://flat.badgen.net/npm/license/@unsass/var)](https://www.npmjs.com/package/@unsass/var)
+[![npm version](https://img.shields.io/npm/v/@unsass/var?style=flat-square)](https://www.npmjs.com/package/@unsass/var)
+[![npm downloads](https://img.shields.io/npm/dm/@unsass/var?style=flat-square)](https://www.npmjs.com/package/@unsass/var)
+[![License](https://img.shields.io/npm/l/@unsass/var?style=flat-square)](https://github.com/unsass/unsass/blob/main/LICENSE.md)
+[![Docs](https://img.shields.io/badge/docs-unsass.dev-blue?style=flat-square)](https://unsass.dev/var/getting-started)
 
-## Introduction
+[![@unsass/var](https://raw.githubusercontent.com/unsass/unsass/main/packages/var/.github/banner.svg)](https://unsass.dev/var/getting-started)
 
-A small Sass toolkit for working with the `var()` CSS function. Create `var()` calls with an optional fallback, then read
-their name and fallback back with concise, composable functions so custom-property logic stays readable and consistent.
+A Sass toolkit for working with the `var()` CSS function. Create `var()` calls with an optional fallback, then
+read their name and fallback back so custom-property logic stays readable and consistent.
 
-<div align="center">
-
-![Var](.github/banner.svg)
-
-</div>
-
-## Installing
+## Installation
 
 ```shell
 npm install @unsass/var
 ```
+
+Requires Dart Sass `>= 1.95.0`.
 
 ## Usage
 
@@ -37,66 +34,22 @@ npm install @unsass/var
 }
 ```
 
-## Functions
+## API
 
-### `create($name, $fallback)`
+### Functions
 
-Creates a `var()` CSS function. The `--` prefix is added to `$name` when missing, and `$fallback` is optional.
+| Function | Description |
+|---|---|
+| [`create($name, $fallback)`](https://unsass.dev/var/functions#create-name-fallback) | Creates a `var()` function, with an optional fallback. |
+| [`create-name($name)`](https://unsass.dev/var/functions#create-name-name) | Custom property name, prefixed with `--`. |
+| [`name($var)`](https://unsass.dev/var/functions#name-var) | Name of a `var()` function. |
+| [`fallback($var)`](https://unsass.dev/var/functions#fallback-var) | Fallback of a `var()` function. |
+| [`parse($var)`](https://unsass.dev/var/functions#parse-var) | Map of the name and fallback of a `var()` function. |
 
-```scss
-@use "@unsass/var";
+## Documentation
 
-.foo {
-    color: var.create("primary-color", darkcyan);
-    background: var.create("--surface");
-}
-```
+Full reference, examples and best practices on **[unsass.dev](https://unsass.dev/var/getting-started)**.
 
-```css
-.foo {
-    color: var(--primary-color, darkcyan);
-    background: var(--surface);
-}
-```
+## License
 
-### `create-name($name)`
-
-Returns the custom property name, prefixed with `--` if missing.
-
-```scss
-@use "@unsass/var";
-
-$name: var.create-name("primary-color"); // "--primary-color"
-```
-
-### `name($var)`
-
-Returns the name of a `var()` function.
-
-```scss
-@use "@unsass/var";
-
-$name: var.name(var(--primary-color, darkcyan)); // "--primary-color"
-```
-
-### `fallback($var)`
-
-Returns the fallback of a `var()` function.
-
-```scss
-@use "@unsass/var";
-
-$fallback: var.fallback(var(--primary-color, darkcyan)); // "darkcyan"
-```
-
-### `parse($var)`
-
-Returns a map with the `name` and `fallback` keys of a `var()` function.
-
-```scss
-@use "@unsass/var";
-
-$map: var.parse(var(--primary-color, darkcyan)); // ("name": "--primary-color", "fallback": "darkcyan")
-```
-
-`name()`, `fallback()` and `parse()` expect a `var()` function that has a fallback.
+[MIT](https://github.com/unsass/unsass/blob/main/LICENSE.md)

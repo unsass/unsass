@@ -1,131 +1,60 @@
-# String
+# @unsass/string
 
-[![Version](https://flat.badgen.net/npm/v/@unsass/string)](https://www.npmjs.com/package/@unsass/string)
-[![Downloads](https://flat.badgen.net/npm/dt/@unsass/string)](https://www.npmjs.com/package/@unsass/string)
-[![License](https://flat.badgen.net/npm/license/@unsass/string)](https://www.npmjs.com/package/@unsass/string)
+[![npm version](https://img.shields.io/npm/v/@unsass/string?style=flat-square)](https://www.npmjs.com/package/@unsass/string)
+[![npm downloads](https://img.shields.io/npm/dm/@unsass/string?style=flat-square)](https://www.npmjs.com/package/@unsass/string)
+[![License](https://img.shields.io/npm/l/@unsass/string?style=flat-square)](https://github.com/unsass/unsass/blob/main/LICENSE.md)
+[![Docs](https://img.shields.io/badge/docs-unsass.dev-blue?style=flat-square)](https://unsass.dev/string/getting-started)
 
-## Introduction
+[![@unsass/string](https://raw.githubusercontent.com/unsass/unsass/main/packages/string/.github/banner.svg)](https://unsass.dev/string/getting-started)
 
-A small, dependency-free Sass toolkit for manipulating strings. Replace, trim, test and combine strings with concise,
-composable functions, and keep the Sass built-in `sass:string` functions available under the same namespace.
+A Sass toolkit for manipulating strings: replace and trim substrings, test prefixes and suffixes, convert between
+strings and numbers, and combine class-like names. The Sass built-in `sass:string` functions are forwarded under the
+same namespace.
 
-<div align="center">
-
-![String](.github/banner.svg)
-
-</div>
-
-## Installing
+## Installation
 
 ```shell
 npm install @unsass/string
 ```
+
+Requires Dart Sass `>= 1.95.0`.
 
 ## Usage
 
 ```scss
 @use "@unsass/string";
 
-$slug: string.replace("foo bar", " ", "-"); // "foo-bar"
+.#{string.combine("button", "label")} {
+    color: darkcyan;
+}
 ```
 
-The module also forwards the Sass built-in [`sass:string`](https://sass-lang.com/documentation/modules/string)
-functions, so `string.length()`, `string.slice()` and friends are available through the same namespace.
-
-## Functions
-
-### `replace($string, $query, $replace)`
-
-Replaces every occurrence of a substring. `$replace` defaults to an empty string, which removes the substring.
-
-```scss
-@use "@unsass/string";
-
-$replaced: string.replace("The quick brown fox jumps over the lazy dog.", "dog", "monkey");
-// "The quick brown fox jumps over the lazy monkey."
-
-$removed: string.replace("foo-bar-baz", "-");
-// "foobarbaz"
+```css
+.button-label {
+    color: darkcyan;
+}
 ```
 
-### `to-number($value)`
+## API
 
-Converts a string of digits to a number.
+### Functions
 
-```scss
-@use "@unsass/string";
+| Function | Description |
+|---|---|
+| [`replace($string, $query, $replace)`](https://unsass.dev/string/functions#replace-string-query-replace) | Replaces every occurrence of a substring. |
+| [`to-number($value)`](https://unsass.dev/string/functions#to-number-value) | Converts a string of digits to a number. |
+| [`from-number($value)`](https://unsass.dev/string/functions#from-number-value) | Converts a number to a string. |
+| [`starts-with($string, $substring)`](https://unsass.dev/string/functions#starts-with-string-substring) | Whether a string starts with a substring. |
+| [`ends-with($string, $substring)`](https://unsass.dev/string/functions#ends-with-string-substring) | Whether a string ends with a substring. |
+| [`trim-start($string, $target)`](https://unsass.dev/string/functions#trim-start-string-target) | Removes one leading occurrence. |
+| [`trim-end($string, $target)`](https://unsass.dev/string/functions#trim-end-string-target) | Removes one trailing occurrence. |
+| [`trim($string, $start, $end)`](https://unsass.dev/string/functions#trim-string-start-end) | Removes one leading and one trailing occurrence. |
+| [`combine($values...)`](https://unsass.dev/string/functions#combine-values) | Joins strings with a dash, skipping falsy values. |
 
-$number: string.to-number("42"); // 42
-```
+## Documentation
 
-### `from-number($value)`
+Full reference, examples and best practices on **[unsass.dev](https://unsass.dev/string/getting-started)**.
 
-Converts a number to a string.
+## License
 
-```scss
-@use "@unsass/string";
-
-$string: string.from-number(10); // "10"
-```
-
-### `starts-with($string, $substring)`
-
-Checks whether a string starts with a substring.
-
-```scss
-@use "@unsass/string";
-
-$result: string.starts-with("button-label", "button"); // true
-```
-
-### `ends-with($string, $substring)`
-
-Checks whether a string ends with a substring.
-
-```scss
-@use "@unsass/string";
-
-$result: string.ends-with("button-label", "label"); // true
-```
-
-### `trim-start($string, $target)`
-
-Removes one leading occurrence of `$target`, which defaults to a whitespace.
-
-```scss
-@use "@unsass/string";
-
-$string: string.trim-start("--primary-color", "--"); // "primary-color"
-```
-
-### `trim-end($string, $target)`
-
-Removes one trailing occurrence of `$target`, which defaults to a whitespace.
-
-```scss
-@use "@unsass/string";
-
-$string: string.trim-end("primary-color--", "--"); // "primary-color"
-```
-
-### `trim($string, $start, $end)`
-
-Removes one leading and one trailing occurrence. `$start` defaults to a whitespace, and `$end` defaults to `$start`.
-
-```scss
-@use "@unsass/string";
-
-$whitespace: string.trim(" foo "); // "foo"
-$custom: string.trim("var(--primary-color)", "var(", ")"); // "--primary-color"
-```
-
-### `combine($values…)`
-
-Joins strings with a dash. Falsy values (`null`, `false`) are skipped.
-
-```scss
-@use "@unsass/string";
-
-$string: string.combine("button", "label"); // "button-label"
-$skipped: string.combine("button", null, "label"); // "button-label"
-```
+[MIT](https://github.com/unsass/unsass/blob/main/LICENSE.md)
