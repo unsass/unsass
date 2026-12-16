@@ -7,7 +7,7 @@
         "test": "vitest",
         "prepare": "husky",
         "version": "node scripts/format-changelogs.js",
-        "release": "lerna publish --create-release github"
+        "release": "node scripts/release.js"
     },
     "engines": {
         "node": ">=22"
