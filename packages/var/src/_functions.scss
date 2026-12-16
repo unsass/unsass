@@ -8,12 +8,12 @@
 ///
 /// Create a `var()` CSS function.
 ///
-/// @example - scss
+/// @example scss
 ///   .foo {
 ///     color: var.create("primary-color", darkcyan);
 ///   }
 ///
-/// @example - css
+/// @example css
 ///   .foo {
 ///     color: var(--primary-color, darkcyan);
 ///   }
@@ -40,11 +40,11 @@
 ///
 /// Create a custom property name, prefixing it with `--` if missing.
 ///
-/// @example - scss
+/// @example scss
 ///   $name: var.create-name("primary-color");
 ///   // "--primary-color"
 ///
-/// @example - scss
+/// @example scss
 ///   $name: var.create-name("--primary-color");
 ///   // "--primary-color"
 ///
@@ -65,7 +65,7 @@
 ///
 /// Get the name of a `var()` CSS function.
 ///
-/// @example - scss
+/// @example scss
 ///   $name: var.name(var(--primary-color, darkcyan));
 ///   // "--primary-color"
 ///
@@ -86,7 +86,7 @@
 ///
 /// Get the fallback of a `var()` CSS function.
 ///
-/// @example - scss
+/// @example scss
 ///   $fallback: var.fallback(var(--primary-color, darkcyan));
 ///   // "darkcyan"
 ///
@@ -107,7 +107,7 @@
 ///
 /// Parse a `var()` CSS function into its name and fallback.
 ///
-/// @example - scss
+/// @example scss
 ///   $map: var.parse(var(--primary-color, darkcyan));
 ///   // ("name": "--primary-color", "fallback": "darkcyan")
 ///

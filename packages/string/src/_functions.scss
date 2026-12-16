@@ -9,11 +9,11 @@
 ///
 /// Replace every occurrence of a substring within a string.
 ///
-/// @example - scss
+/// @example scss
 ///   $string: string.replace("The quick brown fox jumps over the lazy dog.", "dog", "monkey");
 ///   // "The quick brown fox jumps over the lazy monkey."
 ///
-/// @example - scss
+/// @example scss
 ///   $string: string.replace("foo-bar-baz", "-");
 ///   // "foobarbaz"
 ///
@@ -38,13 +38,16 @@
 ///
 /// Convert a string of digits to a number.
 ///
-/// @example - scss
+/// @example scss
 ///   $number: string.to-number("42");
 ///   // 42
 ///
 /// @param {string} $value - A string made of digits only (`"0"` to `"9"`).
 ///
 /// @return {number} The unitless integer value.
+///
+/// @throw Invalid empty string. Choose a string made of digits only instead.
+/// @throw Invalid character in the string. Choose a string made of digits only instead.
 ///
 /// @see {function} from-number
 ///
@@ -74,7 +77,7 @@
 ///
 /// Convert a number to a string.
 ///
-/// @example - scss
+/// @example scss
 ///   $string: string.from-number(10);
 ///   // "10"
 ///
@@ -93,14 +96,14 @@
 ///
 /// Check whether a string starts with a substring.
 ///
-/// @example - scss
+/// @example scss
 ///   $result: string.starts-with("button-label", "button");
 ///   // true
 ///
 /// @param {string} $string - The string to test.
 /// @param {string} $substring - The expected prefix.
 ///
-/// @return {bool} `true` if the string starts with the substring, `false` otherwise.
+/// @return {boolean} `true` if the string starts with the substring, `false` otherwise.
 ///
 /// @see {function} ends-with
 ///
@@ -113,14 +116,14 @@
 ///
 /// Check whether a string ends with a substring.
 ///
-/// @example - scss
+/// @example scss
 ///   $result: string.ends-with("button-label", "label");
 ///   // true
 ///
 /// @param {string} $string - The string to test.
 /// @param {string} $substring - The expected suffix.
 ///
-/// @return {bool} `true` if the string ends with the substring, `false` otherwise.
+/// @return {boolean} `true` if the string ends with the substring, `false` otherwise.
 ///
 /// @see {function} starts-with
 ///
@@ -137,7 +140,7 @@
 ///
 /// Remove one leading occurrence of a target from a string.
 ///
-/// @example - scss
+/// @example scss
 ///   $string: string.trim-start("--primary-color", "--");
 ///   // "primary-color"
 ///
@@ -162,7 +165,7 @@
 ///
 /// Remove one trailing occurrence of a target from a string.
 ///
-/// @example - scss
+/// @example scss
 ///   $string: string.trim-end("primary-color--", "--");
 ///   // "primary-color"
 ///
@@ -187,11 +190,11 @@
 ///
 /// Remove one leading and one trailing occurrence of a target from a string.
 ///
-/// @example - scss
+/// @example scss
 ///   $string: string.trim(" foo ");
 ///   // "foo"
 ///
-/// @example - scss
+/// @example scss
 ///   $string: string.trim("var(--primary-color)", "var(", ")");
 ///   // "--primary-color"
 ///
@@ -213,11 +216,11 @@
 ///
 /// Join strings with a dash, skipping falsy values.
 ///
-/// @example - scss
+/// @example scss
 ///   $string: string.combine("button", "label");
 ///   // "button-label"
 ///
-/// @example - scss
+/// @example scss
 ///   $string: string.combine("button", null, "label");
 ///   // "button-label"
 ///
