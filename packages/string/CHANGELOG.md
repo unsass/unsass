@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.5.1](https://github.com/unsass/unsass/compare/%40unsass%2Fstring%401.5.0...%40unsass%2Fstring%401.5.1) (2026-12-16)
+
+### Bug Fixes
+
+* **string:** only match a leading substring in starts-with() ([bfa2694](https://github.com/unsass/unsass/commit/bfa2694203a9527d188c611c808d057b8fc0cd1c))
+* **string:** throw on a non-digit or empty string in to-number() ([760f182](https://github.com/unsass/unsass/commit/760f182af8a1855cbc54760789324237016a7485))
+
 ## [1.5.0](https://github.com/unsass/unsass/compare/@unsass/string@1.4.4...@unsass/string@1.5.0) (2026-09-20)
 
 ### Dependencies

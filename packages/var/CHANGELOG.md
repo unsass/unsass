@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.1.1](https://github.com/unsass/unsass/compare/%40unsass%2Fvar%401.1.0...%40unsass%2Fvar%401.1.1) (2026-12-16)
+
+**Note:** Version bump only for package @unsass/var
+
 ## [1.1.0](https://github.com/unsass/unsass/compare/@unsass/var@1.0.3...@unsass/var@1.1.0) (2026-09-20)
 
 ### Dependencies
